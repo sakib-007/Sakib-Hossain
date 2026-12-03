@@ -1,95 +1,67 @@
 import React from 'react';
-import { ABOUT_ME_DATA } from '../data/cvData';
+import { ABOUT_ME_DATA, PERSONAL_INFO } from '../data/cvData';
 
-interface AboutMeSectionProps {
-  onTriggerPhotoUpload?: () => void;
-}
-
-export const AboutMeSection: React.FC<AboutMeSectionProps> = ({ onTriggerPhotoUpload }) => {
+export const AboutMeSection: React.FC = () => {
+  const { openSource } = ABOUT_ME_DATA;
   return (
-    <div className="w-full h-full flex flex-col justify-center py-2 sm:py-3 lg:py-1 max-w-2xl xl:max-w-3xl">
-      {/* Section Kicker */}
-      <div className="mb-2 sm:mb-3">
-        <div className="flex items-center gap-2">
-          {onTriggerPhotoUpload && (
-            <>
-              <button
-                type="button"
-                onClick={onTriggerPhotoUpload}
-                className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-sans font-bold text-neutral-500 hover:text-orange-600 transition-colors flex items-center gap-1 cursor-pointer"
-                title="Upload custom portrait photo"
-              >
-                <span>Upload photo</span>
-                <span className="text-[10px]">↑</span>
-              </button>
-              <span className="text-neutral-300">·</span>
-            </>
-          )}
-          <span className="text-[11px] sm:text-[12px] uppercase tracking-[0.24em] font-sans font-bold text-orange-600">
-            {ABOUT_ME_DATA.sectionTitle}
-          </span>
-        </div>
-        <h2 className="font-title text-2xl sm:text-3xl lg:text-[2rem] font-bold text-neutral-950 tracking-tight leading-tight mt-1 capitalize">
-          {ABOUT_ME_DATA.subtitle}
-        </h2>
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="section-enter w-full h-full flex flex-col justify-center py-2 sm:py-3 lg:py-1 max-w-2xl xl:max-w-3xl"
+    >
+      <p className="text-[12px] uppercase tracking-[0.22em] font-bold text-accent">
+        {ABOUT_ME_DATA.sectionTitle}
+      </p>
+      <h2
+        id="about-title"
+        className="font-title text-2xl sm:text-3xl lg:text-[2rem] font-bold text-ink tracking-tight leading-tight mt-1"
+      >
+        {ABOUT_ME_DATA.subtitle}
+      </h2>
+
+      <div className="space-y-3 mt-3 mb-4">
+        <p className="text-[15px] text-neutral-800 leading-[1.6]">{ABOUT_ME_DATA.careerParagraph}</p>
+        <p className="text-[15px] text-neutral-800 leading-[1.6]">{ABOUT_ME_DATA.educationParagraph}</p>
       </div>
 
-      {/* Main Career & Education Prose */}
-      <div className="space-y-3 sm:space-y-3.5 mb-5 sm:mb-6">
-        <p className="text-[13.5px] sm:text-[14px] lg:text-[14.5px] text-neutral-800 leading-[1.55] font-normal">
-          {ABOUT_ME_DATA.careerParagraph}
-        </p>
-        <p className="text-[13.5px] sm:text-[14px] lg:text-[14.5px] text-neutral-800 leading-[1.55] font-normal">
-          {ABOUT_ME_DATA.educationParagraph}
-        </p>
-      </div>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1.5 mb-5" aria-label="Areas of focus">
+        {ABOUT_ME_DATA.focus.map((f) => (
+          <li key={f} className="text-[12px] uppercase tracking-[0.14em] font-semibold text-neutral-600 flex items-center gap-2">
+            <span className="w-1 h-1 rounded-full bg-accent-mark" aria-hidden="true" />
+            {f}
+          </li>
+        ))}
+      </ul>
 
-      {/* Open Source Project Card */}
-      <div className="p-4 sm:p-5 border border-neutral-200/90 hover:border-neutral-900 transition-colors bg-neutral-50/60 rounded-xs">
-        <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-orange-600">
-            {ABOUT_ME_DATA.openSource.sectionTitle}
-          </span>
+      <article className="p-4 sm:p-5 border border-neutral-200 hover:border-ink transition-colors bg-neutral-50/60">
+        <p className="text-[12px] uppercase tracking-[0.2em] font-bold text-accent mb-1.5">
+          {openSource.sectionTitle}
+        </p>
+        <h3 className="font-title text-lg sm:text-xl font-bold text-ink">
           <a
-            href={ABOUT_ME_DATA.openSource.url}
+            href={openSource.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-bold text-neutral-900 hover:text-orange-600 transition-colors flex items-center gap-1"
-            title="View QueryCourier on GitHub"
+            className="editorial-link"
           >
-            <span>GitHub Repository</span>
-            <span>↗</span>
-          </a>
-        </div>
-        <h3 className="font-title text-lg sm:text-xl font-bold text-neutral-950">
-          <a
-            href={ABOUT_ME_DATA.openSource.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-orange-600 transition-colors underline underline-offset-4 decoration-neutral-300 hover:decoration-orange-600"
-          >
-            {ABOUT_ME_DATA.openSource.name}
+            {openSource.name} <span aria-hidden="true" className="text-sm">↗</span>
+            <span className="sr-only"> (GitHub, opens in a new tab)</span>
           </a>
         </h3>
-        <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed mt-1.5">
-          {ABOUT_ME_DATA.openSource.description}
-        </p>
-      </div>
+        <p className="text-[14px] text-neutral-700 leading-relaxed mt-1.5">{openSource.description}</p>
+      </article>
 
-      {/* Mobile/Direct Photo Upload Action */}
-      {onTriggerPhotoUpload && (
-        <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between sm:hidden">
-          <span className="text-xs text-neutral-500">Update Profile Visual</span>
-          <button
-            type="button"
-            onClick={onTriggerPhotoUpload}
-            className="text-xs font-bold text-neutral-900 hover:text-orange-600 underline underline-offset-2 flex items-center gap-1 cursor-pointer"
-          >
-            <span>Upload Photo</span>
-            <span aria-hidden="true">↑</span>
-          </button>
-        </div>
-      )}
-    </div>
+      <p className="mt-5 text-[14px] text-neutral-800">
+        Open to conversations about AI product, health-tech and data strategy.{' '}
+        <a
+          href={PERSONAL_INFO.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent hover:text-accent-strong transition-colors"
+        >
+          Message me on LinkedIn
+        </a>
+      </p>
+    </section>
   );
 };

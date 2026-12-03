@@ -1,0 +1,23 @@
+# Sakib Hossain
+
+> AI product lead and data analytics manager at BRAC in Dhaka, Bangladesh. Builds AI tools for community health workers, and writes about machine learning.
+
+## Profile
+- Role: Manager of Data Analytics and AI product lead, BRAC (present)
+- Previously: Data Analyst, Grameenphone (2024), Associate Data Scientist, SSL Wireless (2022)
+- Education: B.Sc. Computer Science and Engineering, BRAC University
+- Location: Dhaka, Bangladesh (UTC+6)
+
+## Highlights
+- BRAC: AI tools that cut community health worker tasks from 4–5 minutes to 12–18 seconds; automated reporting product.
+- Grameenphone: customer lifecycle analytics across 80M+ subscribers; reports 40% faster.
+- SSL Wireless: pipelines handling 10M+ events/day; automated merchant scoring cut approval time by 65%.
+- Robi Datathon 3.0 (2023): Top 20 of 1,000+ teams; Beyond Today Champion & Oracle award.
+- Bangla speech recognition (2021): 105,829 spoken words, accuracy raised from 41% to 94.53%.
+
+## Links
+- [Portfolio](https://sakib-007.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/sakib-hossain-260786212/)
+- [GitHub](https://github.com/sakib-007)
+- [Medium](https://medium.com/@sakibhossain_5300)
+- [QueryCourier (open source)](https://github.com/sakib-007/QueryCourier-): SQL in, Excel/PDF reports out, emailed on a schedule.

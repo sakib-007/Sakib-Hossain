@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { FEATURED_PROJECTS } from '../data/cvData';
+import { useDialog } from '../hooks/useDialog';
 
 interface WorkModalProps {
   isOpen: boolean;
@@ -7,132 +8,85 @@ interface WorkModalProps {
 }
 
 export const WorkModal: React.FC<WorkModalProps> = ({ isOpen, onClose }) => {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
+  const dialogRef = useDialog<HTMLDivElement>(isOpen, onClose);
   if (!isOpen) return null;
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="featured-work-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200"
+      className="overlay-enter fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] bg-white p-6 sm:p-8 shadow-2xl border border-neutral-200 overflow-y-auto"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="featured-work-title"
+        tabIndex={-1}
+        className="relative w-full max-w-3xl max-h-[92vh] bg-white p-5 sm:p-8 shadow-2xl overflow-y-auto overscroll-contain focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 text-neutral-400 hover:text-neutral-900 transition-colors p-2 text-xl font-light focus:outline-none cursor-pointer"
-          aria-label="Close"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 w-11 h-11 flex items-center justify-center text-neutral-500 hover:text-ink transition-colors text-xl cursor-pointer"
+          aria-label="Close featured work"
         >
-          ✕
+          <span aria-hidden="true">✕</span>
         </button>
 
-        {/* Modal Header */}
-        <div className="mb-5 pb-4 border-b border-neutral-200">
-          <p className="text-[10px] uppercase tracking-[0.24em] font-sans font-bold text-orange-600">
-            Featured Work
-          </p>
-          <h3
-            id="featured-work-title"
-            className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-neutral-950 mt-1"
-          >
-            QueryCourier
-          </h3>
-          <p className="text-xs text-neutral-600 mt-1">
-            Open-source reporting and automated query dispatch utility by Sakib Hossain.
-          </p>
-        </div>
+        {FEATURED_PROJECTS.map((project) => (
+          <div key={project.id}>
+            <header className="pr-12 mb-5 pb-4 border-b border-neutral-200">
+              <p className="text-[12px] uppercase tracking-[0.22em] font-bold text-accent">
+                Featured work · {project.organization}
+              </p>
+              <h2
+                id="featured-work-title"
+                className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-ink mt-1"
+              >
+                {project.title}
+              </h2>
+              <p className="text-[14px] font-medium text-neutral-700 mt-1">{project.metric}</p>
+            </header>
 
-        {/* Featured Project & Video */}
-        <div className="space-y-5">
-          {FEATURED_PROJECTS.map((project) => (
-            <div
-              key={project.id}
-              className="p-4 sm:p-5 border border-neutral-200/90 bg-neutral-50/50 space-y-4"
-            >
-              {/* Video Demo Player */}
-              {project.videoUrl && (
-                <div className="w-full overflow-hidden border border-neutral-200 bg-neutral-950 aspect-video">
-                  <video
-                    src={project.videoUrl}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="w-full h-full object-contain"
-                  >
-                    Your browser does not support embedded videos.
-                  </video>
-                </div>
-              )}
-
-              <div>
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-                  <h4 className="font-title text-lg sm:text-xl font-bold text-neutral-950">
-                    {project.title}
-                  </h4>
-                  <span className="text-[11px] font-mono text-neutral-500 font-medium">
-                    {project.period}
-                  </span>
-                </div>
-
-                <div className="text-xs font-medium text-neutral-700 mb-2">
-                  {project.organization} · <span className="font-semibold text-orange-600">{project.metric}</span>
-                </div>
-
-                <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed mb-4">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-neutral-200/70">
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] font-sans text-neutral-500 uppercase tracking-wider"
-                      >
-                        {tag} ·
-                      </span>
-                    ))}
-                  </div>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-bold text-neutral-950 hover:text-orange-600 hover:underline underline-offset-4 flex items-center gap-1 shrink-0 transition-colors"
-                  >
-                    <span>View on GitHub</span>
-                    <span>↗</span>
-                  </a>
-                </div>
+            {project.videoUrl && (
+              <div className="w-full overflow-hidden border border-neutral-200 bg-neutral-950 aspect-video mb-5">
+                <video
+                  src={project.videoUrl}
+                  poster={project.posterUrl}
+                  controls
+                  playsInline
+                  preload="none"
+                  className="w-full h-full object-contain"
+                  aria-label={`${project.title} product walkthrough video`}
+                >
+                  Your browser does not support embedded videos.{' '}
+                  <a href={project.link}>See {project.title} on GitHub</a>.
+                </video>
               </div>
-            </div>
-          ))}
-        </div>
+            )}
 
-        <div className="mt-5 pt-4 border-t border-neutral-200 flex justify-between items-center text-xs text-neutral-500">
-          <span>Open-source repository &amp; product walkthrough.</span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-1.5 text-xs font-semibold bg-neutral-900 text-white hover:bg-orange-600 transition-colors cursor-pointer"
-          >
-            Close Viewer
-          </button>
-        </div>
+            <p className="text-[15px] text-neutral-800 leading-relaxed mb-4">{project.description}</p>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-neutral-200">
+              <ul className="flex flex-wrap gap-x-3 gap-y-1" aria-label="Topics">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="text-[12px] text-neutral-600 uppercase tracking-wider">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-[13px] font-semibold bg-ink text-white hover:bg-accent transition-colors"
+              >
+                View on GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

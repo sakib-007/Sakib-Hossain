@@ -22,7 +22,10 @@ export interface FeaturedProject {
   link: string;
   tags: string[];
   videoUrl?: string;
+  posterUrl?: string;
 }
+
+export type SectionId = 'journey' | 'about' | 'works';
 
 export interface ArticleWork {
   id: string;
